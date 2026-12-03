@@ -2,15 +2,16 @@ import os, json, time
 from datetime import datetime
 import requests
 
-KEY = os.environ["SEOUL_API_KEY"]
+
 PAGE_SIZE = 1000
 MAX_RETRIES = 3        # ← 추가: 최대 시도 횟수
 TIMEOUT_SEC = 10       # ← 추가: 응답 대기 시간(초)
 
 
 def fetch_page(first_num, last_num):
+    key = os.environ["SEOUL_API_KEY"]
     """한 페이지 호출. 성공하면 row 리스트를, 데이터가 없으면 빈 리스트를 반환."""
-    url = f"http://openapi.seoul.go.kr:8088/{KEY}/json/bikeList/{first_num}/{last_num}/"
+    url = f"http://openapi.seoul.go.kr:8088/{key}/json/bikeList/{first_num}/{last_num}/"
 
     # ← 추가: 재시도 + timeout
     for attempt in range(MAX_RETRIES):
