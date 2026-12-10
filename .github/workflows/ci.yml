@@ -7,16 +7,16 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04              # latest(26.04)에는 Python 3.9가 없음
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4      # PySpark는 JVM이 필요
+      - uses: actions/setup-java@v5      # PySpark는 JVM이 필요
         with:
           distribution: temurin
           java-version: "17"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.9"          # Jupyter 컨테이너와 같은 버전
           cache: pip
